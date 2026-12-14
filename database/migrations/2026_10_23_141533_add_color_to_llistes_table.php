@@ -11,15 +11,19 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('llistes', function (Blueprint $table) {
-            $table->string('color', 7)->nullable()->default(null);
-        });
+        if (! Schema::hasColumn('llistes', 'color')) {
+            Schema::table('llistes', function (Blueprint $table) {
+                $table->string('color', 7)->nullable()->default(null);
+            });
+        }
     }
 
     public function down(): void
     {
-        Schema::table('llistes', function (Blueprint $table) {
-            $table->dropColumn('color');
-        });
+        if (Schema::hasColumn('llistes', 'color')) {
+            Schema::table('llistes', function (Blueprint $table) {
+                $table->dropColumn('color');
+            });
+        }
     }
 };
